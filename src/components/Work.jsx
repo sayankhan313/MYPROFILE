@@ -1,88 +1,71 @@
 import React from "react";
-import { experiences } from "../constants"; // Import your data
+import { experiences } from "../constants";
+import { FaGithub } from "react-icons/fa";
 
 const Experience = () => {
   return (
-    <section
-      id="experience"
-      className="py-24 pb-24 px-[12vw] md:px-[7vw] lg:px-[16vw] font-sans bg-skills-gradient clip-path-custom-2"
-    >
-      {/* Section Title */}
-      <div className="text-center mb-16">
-        <h2 className="text-4xl font-bold text-white">EXPERIENCE</h2>
-        <div className="w-32 h-1 bg-purple-500 mx-auto mt-4"></div>
-        <p className="text-gray-400 mt-4 text-lg font-semibold">
-          A collection of my internship and hands-on project experience.
+    <section id="experience" className="py-24 px-[8vw] md:px-[7vw] lg:px-[16vw] font-sans bg-skills-gradient clip-path-custom-2">
+      <div className="text-center mb-14">
+        <p className="text-[#8245ec] uppercase tracking-[0.25em] text-sm font-semibold mb-3">Professional Experience</p>
+        <h2 className="text-3xl sm:text-4xl font-bold text-white">EXPERIENCE</h2>
+        <div className="w-24 h-1 bg-[#8245ec] mx-auto mt-4 rounded-full"></div>
+        <p className="text-gray-400 mt-5 text-base sm:text-lg max-w-3xl mx-auto">
+          Practical development experience gained through internship work and real software projects.
         </p>
       </div>
 
-      {/* Experience Timeline */}
-      <div className="relative">
-        {/* Vertical line */}
-        <div className="absolute sm:left-1/2 left-0 transform -translate-x-1/2 sm:-translate-x-0 w-1 bg-white h-full"></div>
-
-        {/* Experience Entries */}
-        {experiences.map((experience, index) => (
-          <div
-            key={experience.id}
-            className={`flex flex-col sm:flex-row items-center mb-16 ${
-              index % 2 === 0 ? "sm:justify-end" : "sm:justify-start"
-            }`}
-          >
-            {/* Timeline Circle - Hidden on screens wider than 1834px */}
-            <div className="hidden xxl:flex absolute left-1/2 transform -translate-x-1/2 bg-gray-400 border-4 border-[#8245ec] w-16 h-16 rounded-full justify-center items-center z-10 overflow-hidden">
-              <img
-                src={experience.img}
-                alt={experience.company}
-                className="w-10 h-10 object-contain rounded-full"
-              />
-            </div>
-
-            {/* Content Section */}
-            <div
-              className={`w-full sm:max-w-md p-4 sm:p-8 rounded-2xl shadow-2xl border border-white bg-gray-900 backdrop-blur-md shadow-[0_0_20px_1px_rgba(130,69,236,0.3)] ${
-                index % 2 === 0 ? "sm:ml-0" : "sm:mr-0"
-              } lg:ml-44 lg:mr-44 ml-8 transform transition-transform duration-300 hover:scale-105`}
-            >
-              {/* Flex container for image and text */}
-              <div className="flex items-center space-x-6">
-                {/* Company Logo/Image */}
-                <div className="w-16 h-16 bg-white rounded-md overflow-hidden flex items-center justify-center p-2">
-                  <img
-                    src={experience.img}
-                    alt={experience.company}
-                    className="w-full h-full object-contain"
-                  />
+      <div className="max-w-4xl mx-auto">
+        {experiences.map((experience) => (
+          <div key={experience.id} className="bg-[#0d0b1d]/90 border border-white/10 rounded-2xl p-6 sm:p-8 shadow-[0_0_30px_rgba(130,69,236,0.12)] hover:border-[#8245ec]/50 transition-all duration-300">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <div className="flex items-center gap-5">
+                <div className="w-16 h-16 bg-white rounded-xl overflow-hidden flex items-center justify-center p-2 flex-shrink-0">
+                  <img src={experience.img} alt={experience.company} className="w-full h-full object-contain" />
                 </div>
 
-                {/* Role, Company Name, and Date */}
-                <div className="flex flex-col justify-between">
-                  <div>
-                    <h3 className="text-xl sm:text-2xl font-semibold text-white">
-                      {experience.role}
-                    </h3>
-                    <h4 className="text-md sm:text-sm text-gray-300">
-                      {experience.company}
-                    </h4>
-                  </div>
-                  {/* Date at the bottom */}
-                  <p className="text-sm text-gray-500 mt-2">{experience.date}</p>
+                <div>
+                  <h3 className="text-xl sm:text-2xl font-bold text-white">{experience.role}</h3>
+                  <p className="text-[#a78bfa] font-medium mt-1">{experience.company}</p>
                 </div>
               </div>
 
-              <p className="mt-4 text-gray-400">{experience.desc}</p>
-              <div className="mt-4">
-                <h5 className="font-medium text-white">Skills:</h5>
-                <ul className="flex flex-wrap mt-2">
-                  {experience.skills.map((skill, index) => (
-                    <li
-                      key={index}
-                      className="bg-[#8245ec] text-gray-300 px-4 py-1 text-xs sm:text-sm rounded-lg mr-2 mb-2 border border-gray-400"
+              <span className="text-sm text-gray-300 bg-[#8245ec]/10 border border-[#8245ec]/30 px-4 py-2 rounded-full self-start sm:self-center">
+                {experience.date}
+              </span>
+            </div>
+
+            <p className="text-gray-400 leading-relaxed mt-6">{experience.desc}</p>
+
+            {experience.projects && experience.projects.length > 0 && (
+              <div className="mt-6">
+                <h4 className="text-white font-semibold mb-3">Projects</h4>
+
+                <div className="flex flex-wrap gap-3">
+                  {experience.projects.map((project) => (
+                    <a
+                      key={project.name}
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 bg-[#131025] border border-gray-700 hover:border-[#8245ec] text-gray-300 hover:text-white px-4 py-2 rounded-xl text-sm transition-all duration-300"
                     >
-                      {skill}
-                    </li>
+                      <FaGithub />
+                      {project.name}
+                    </a>
                   ))}
-                </ul>
+                </div>
+              </div>
+            )}
+
+            <div className="mt-6">
+              <h4 className="text-white font-semibold mb-3">Technologies</h4>
+
+              <div className="flex flex-wrap gap-2">
+                {experience.skills.map((skill) => (
+                  <span key={skill} className="bg-[#8245ec]/10 border border-[#8245ec]/30 text-[#c4b5fd] px-3 py-1.5 rounded-lg text-xs sm:text-sm">
+                    {skill}
+                  </span>
+                ))}
               </div>
             </div>
           </div>
