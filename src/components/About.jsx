@@ -1,82 +1,125 @@
-import React from 'react';
-import { Typewriter } from 'react-simple-typewriter';
-import Tilt from 'react-parallax-tilt';
-import profileImage from '../assets/sayan.png';
+import React from "react";
+import { Typewriter } from "react-simple-typewriter";
+import Tilt from "react-parallax-tilt";
+import { FiArrowRight, FiDownload } from "react-icons/fi";
+import profileImage from "../assets/sayan.png";
 
 const About = () => {
+  const scrollToProjects = () => {
+    const projects = document.getElementById("work");
+
+    if (projects) {
+      projects.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  };
+
   return (
-    <section id="about" className="py-4 px-[7vw] md:px-[7vw] lg:px-[20vw] font-sans mt-16 md:mt-24 lg:mt-32">
-      <div className="flex flex-col-reverse md:flex-row justify-between items-center">
-        <div className="md:w-1/2 text-center md:text-left mt-8 md:mt-0">
-          <p className="text-[#8245ec] text-lg sm:text-xl font-semibold mb-3">
+    <section
+      id="about"
+      className="relative min-h-screen flex items-center pt-28 pb-20 px-[8vw] md:px-[7vw] lg:px-[9vw] xl:px-[11vw] overflow-hidden"
+    >
+      {/* Background glow */}
+      <div className="absolute top-[35%] left-[20%] w-[450px] h-[450px] bg-[#8245ec]/10 blur-[150px] rounded-full pointer-events-none" />
+
+      <div className="relative w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] items-center gap-14 xl:gap-20">
+        
+        {/* LEFT */}
+        <div className="min-w-0 text-center lg:text-left order-2 lg:order-1">
+          <p className="text-[#8245ec] text-lg sm:text-xl font-bold mb-4">
             Graduate Software Engineer
           </p>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-2 leading-tight">
-            Hi, I am
+          <h1 className="text-white font-bold leading-[1.05]">
+            <span className="block text-4xl sm:text-5xl lg:text-5xl xl:text-6xl">
+              Hi, I am
+            </span>
+
+            <span className="block text-5xl sm:text-6xl lg:text-6xl xl:text-7xl mt-2">
+              Sayan Khan
+            </span>
           </h1>
 
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-4 leading-tight">
-            Sayan Khan
-          </h2>
+          {/* Typewriter */}
+          <div className="mt-6 min-h-[72px] sm:min-h-[52px]">
+            <h2 className="text-xl sm:text-2xl lg:text-[27px] xl:text-3xl font-semibold leading-snug">
+              <span className="text-white">
+                I am a{" "}
+              </span>
 
-          <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold mb-4 leading-tight">
-            <span className="text-white">I am a </span>
-            <span className="text-[#8245ec]">
-              <Typewriter
-                words={[
-                  'Graduate Software Engineer',
-                  'Full-Stack Developer',
-                  'React / React Native Developer'
-                ]}
-                loop={0}
-                cursor
-                cursorStyle="|"
-                typeSpeed={80}
-                deleteSpeed={45}
-                delaySpeed={1800}
-              />
-            </span>
-          </h3>
+              <span className="text-[#8245ec] break-words">
+                <Typewriter
+                  words={[
+                    "Full-Stack Developer",
+                    "Graduate Software Engineer",
+                    "React / React Native Developer",
+                  ]}
+                  loop={0}
+                  cursor
+                  cursorStyle="|"
+                  typeSpeed={70}
+                  deleteSpeed={45}
+                  delaySpeed={1800}
+                />
+              </span>
+            </h2>
+          </div>
 
-          <p className="text-base sm:text-lg text-gray-400 mb-8 mt-6 leading-relaxed">
-            MSc Advanced Computer Science graduate with hands-on experience developing full-stack web and mobile applications using React, React Native, TypeScript, Node.js, Express.js, PostgreSQL and MongoDB. Experienced in building REST APIs, authentication and role-based systems through academic and independent software projects.
+          {/* Description */}
+          <p className="text-gray-400 text-base sm:text-lg leading-8 mt-5 max-w-xl mx-auto lg:mx-0">
+            MSc Advanced Computer Science graduate with hands-on experience
+            developing full-stack web and mobile applications using React,
+            React Native, TypeScript, Node.js, Express.js, PostgreSQL and
+            MongoDB. Experienced in building REST APIs, authentication and
+            role-based systems through academic and independent software
+            projects.
           </p>
 
-          <div className="flex flex-wrap justify-center md:justify-start gap-4 mt-6">
-            <a
-              href="#work"
-              className="inline-block text-white py-3 px-7 rounded-full text-base sm:text-lg font-semibold transition duration-300 transform hover:scale-105 bg-[#8245ec] hover:bg-[#7138d4]"
+          {/* Buttons */}
+          <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mt-9">
+            <button
+              onClick={scrollToProjects}
+              className="group inline-flex items-center justify-center gap-2 min-w-[190px] bg-[#8245ec] hover:bg-[#7138d1] text-white font-semibold px-7 py-3.5 rounded-full shadow-[0_0_25px_rgba(130,69,236,0.28)] transition-all duration-300 hover:-translate-y-0.5"
             >
-              VIEW PROJECTS
-            </a>
+              View Projects
+              <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
+            </button>
 
             <a
               href="/Sayan_Khan_CV.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block text-white py-3 px-7 rounded-full text-base sm:text-lg font-semibold border border-[#8245ec] transition duration-300 transform hover:scale-105 hover:bg-[#8245ec]/20"
+              download="Sayan_Khan_CV.pdf"
+              className="inline-flex items-center justify-center gap-2 min-w-[190px] border border-[#8245ec] hover:bg-[#8245ec]/10 text-white font-semibold px-7 py-3.5 rounded-full transition-all duration-300 hover:-translate-y-0.5"
             >
-              DOWNLOAD CV
+              <FiDownload />
+              Download CV
             </a>
           </div>
         </div>
 
-        <div className="md:w-1/2 flex justify-center md:justify-end">
+        {/* RIGHT */}
+        <div className="order-1 lg:order-2 flex justify-center lg:justify-end">
           <Tilt
-            className="w-48 h-48 sm:w-64 sm:h-64 md:w-[28rem] md:h-[28rem] border-4 border-purple-700 rounded-full"
-            tiltMaxAngleX={15}
-            tiltMaxAngleY={15}
-            perspective={1000}
-            scale={1.03}
-            transitionSpeed={1000}
-            gyroscope={true}
+            tiltMaxAngleX={5}
+            tiltMaxAngleY={5}
+            scale={1.01}
+            transitionSpeed={800}
+            className="w-fit"
           >
-            <img
-              src={profileImage}
-              alt="Sayan Khan"
-              className="w-full h-full rounded-full object-cover drop-shadow-[0_10px_20px_rgba(130,69,236,0.5)]"
-            />
+            <div className="relative">
+              {/* Glow */}
+              <div className="absolute inset-5 bg-[#8245ec]/20 blur-[70px] rounded-full" />
+
+              {/* Profile */}
+              <div className="relative w-[260px] h-[260px] sm:w-[340px] sm:h-[340px] lg:w-[390px] lg:h-[390px] xl:w-[440px] xl:h-[440px] rounded-full border-[4px] border-[#8245ec] overflow-hidden shadow-[0_0_40px_rgba(130,69,236,0.30)]">
+                <img
+                  src={profileImage}
+                  alt="Sayan Khan"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+            </div>
           </Tilt>
         </div>
       </div>
